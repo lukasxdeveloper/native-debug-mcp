@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">native-debug-mcp architecture</title>
+  <desc id="d">An MCP client talks JSON-RPC 2.0 over stdio to the native-debug-mcp C++20 server, which exposes seven tools. The server reaches a live native C++ process through the Win32 or Linux process backend, and reads lock-free telemetry from the single-header shared-memory bridge that the target publishes.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f1a"/>
+      <stop offset="1" stop-color="#11162a"/>
+    </linearGradient>
+    <linearGradient id="srv" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1d3a"/>
+      <stop offset="1" stop-color="#141833"/>
+    </linearGradient>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5fd3d0"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#f0b35a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1198" height="698" rx="18" fill="url(#bg)" stroke="#252c48" stroke-width="2"/>
+
+  <text x="40" y="58" font-size="28" font-weight="700" fill="#f3f4fb">native-debug-mcp <tspan fill="#a78bfa">v1.0.0</tspan></text>
+  <text x="40" y="86" font-size="16" fill="#9aa3c4">C++20 MCP server for live native process debugging &#183; single executable, zero runtime dependencies</text>
+  <g font-size="13" font-weight="600">
+    <rect x="880" y="40" width="86" height="28" rx="14" fill="#1a2040" stroke="#343c66"/>
+    <text x="923" y="59" text-anchor="middle" fill="#d6dcf5">C++20</text>
+    <rect x="974" y="40" width="104" height="28" rx="14" fill="#1a2040" stroke="#343c66"/>
+    <text x="1026" y="59" text-anchor="middle" fill="#d6dcf5">Win32 + Linux</text>
+    <rect x="1086" y="40" width="74" height="28" rx="14" fill="#1a2040" stroke="#343c66"/>
+    <text x="1123" y="59" text-anchor="middle" fill="#d6dcf5">MIT</text>
+  </g>
+
+  <!-- client -->
+  <text x="40" y="136" font-size="12" font-weight="700" letter-spacing="1.5" fill="#727ba3">MCP CLIENT</text>
+  <rect x="40" y="150" width="230" height="420" rx="14" fill="#141a30" stroke="#343c66" stroke-width="1.5"/>
+  <rect x="40" y="150" width="6" height="420" rx="3" fill="#a78bfa"/>
+  <text x="64" y="190" font-size="19" font-weight="700" fill="#f3f4fb">AI coding agent</text>
+  <text x="64" y="214" font-size="14" fill="#aab2d4">Claude Code, Cursor,</text>
+  <text x="64" y="234" font-size="14" fill="#aab2d4">Windsurf, any MCP client</text>
+  <line x1="64" y1="256" x2="246" y2="256" stroke="#2a3154"/>
+  <text x="64" y="284" font-size="12" font-weight="700" letter-spacing="1.2" fill="#727ba3">MCP METHODS</text>
+  <g font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#cfc6fb">
+    <text x="64" y="312">initialize</text>
+    <text x="64" y="338">tools/list</text>
+    <text x="64" y="364">tools/call</text>
+  </g>
+  <line x1="64" y1="388" x2="246" y2="388" stroke="#2a3154"/>
+  <text x="64" y="416" font-size="12" font-weight="700" letter-spacing="1.2" fill="#727ba3">CONFIGURED IN</text>
+  <g font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#aab2d4">
+    <text x="64" y="444">~/.claude.json</text>
+    <text x="64" y="468">.cursor/mcp.json</text>
+  </g>
+  <text x="64" y="520" font-size="13" fill="#8b93b8">Spawns the server as a</text>
+  <text x="64" y="540" font-size="13" fill="#8b93b8">child process</text>
+
+  <path d="M272 330 L326 330" stroke="#a78bfa" stroke-width="2.2" fill="none" marker-start="url(#ap)" marker-end="url(#ap)"/>
+  <text x="299" y="312" text-anchor="middle" font-size="12" font-weight="600" fill="#cfc6fb">stdio</text>
+
+  <!-- server -->
+  <text x="330" y="136" font-size="12" font-weight="700" letter-spacing="1.5" fill="#727ba3">SERVER</text>
+  <rect x="330" y="150" width="400" height="420" rx="14" fill="url(#srv)" stroke="#5b4fb0" stroke-width="1.8"/>
+  <text x="354" y="190" font-size="20" font-weight="700" fill="#f3f4fb">native-debug-mcp</text>
+  <text x="354" y="214" font-size="14" fill="#aab2d4">JSON-RPC 2.0 over <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#cfc6fb">stdio</tspan> &#183; src/mcp/server.cpp</text>
+  <text x="354" y="250" font-size="12" font-weight="700" letter-spacing="1.2" fill="#8f86d6">7 MCP TOOLS</text>
+  <g font-size="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect x="354" y="264" width="352" height="34" rx="8" fill="#1f2347" stroke="#3a3f70"/>
+    <text x="368" y="286" fill="#e4defd">list_processes</text>
+    <text x="692" y="286" text-anchor="end" fill="#8f97bd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">PID, name, arch, memory</text>
+    <rect x="354" y="306" width="352" height="34" rx="8" fill="#1f2347" stroke="#3a3f70"/>
+    <text x="368" y="328" fill="#e4defd">attach_process</text>
+    <text x="692" y="328" text-anchor="end" fill="#8f97bd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">handle + module bases</text>
+    <rect x="354" y="348" width="352" height="34" rx="8" fill="#1f2347" stroke="#3a3f70"/>
+    <text x="368" y="370" fill="#e4defd">read_memory</text>
+    <text x="692" y="370" text-anchor="end" fill="#8f97bd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">typed values, module+offset</text>
+    <rect x="354" y="390" width="352" height="34" rx="8" fill="#1f2347" stroke="#3a3f70"/>
+    <text x="368" y="412" fill="#e4defd">write_memory</text>
+    <text x="692" y="412" text-anchor="end" fill="#8f97bd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">live CVar patching</text>
+    <rect x="354" y="432" width="352" height="34" rx="8" fill="#1f2347" stroke="#3a3f70"/>
+    <text x="368" y="454" fill="#e4defd">scan_pattern</text>
+    <text x="692" y="454" text-anchor="end" fill="#8f97bd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">AOB scan with ?? wildcards</text>
+    <rect x="354" y="474" width="352" height="34" rx="8" fill="#1f2347" stroke="#3a3f70"/>
+    <text x="368" y="496" fill="#e4defd">read_shared_telemetry</text>
+    <text x="692" y="496" text-anchor="end" fill="#8f97bd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">frames, CVars, samples</text>
+    <rect x="354" y="516" width="352" height="34" rx="8" fill="#1f2347" stroke="#3a3f70"/>
+    <text x="368" y="538" fill="#e4defd">capture_crash_stack</text>
+    <text x="692" y="538" text-anchor="end" fill="#8f97bd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">symbolized, file + line</text>
+  </g>
+
+  <!-- backends -->
+  <text x="790" y="136" font-size="12" font-weight="700" letter-spacing="1.5" fill="#727ba3">PLATFORM BACKENDS</text>
+  <rect x="790" y="150" width="356" height="104" rx="14" fill="#141a30" stroke="#2f6f78" stroke-width="1.5"/>
+  <rect x="790" y="150" width="6" height="104" rx="3" fill="#5fd3d0"/>
+  <text x="814" y="180" font-size="18" font-weight="700" fill="#f3f4fb">Win32</text>
+  <g font-size="13.5" fill="#b9c3dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="814" y="205">Toolhelp32 &#183; OpenProcess</text>
+    <text x="814" y="227">Read/WriteProcessMemory &#183; DbgHelp</text>
+  </g>
+
+  <rect x="790" y="270" width="356" height="104" rx="14" fill="#141a30" stroke="#2f6f78" stroke-width="1.5"/>
+  <rect x="790" y="270" width="6" height="104" rx="3" fill="#5fd3d0"/>
+  <text x="814" y="300" font-size="18" font-weight="700" fill="#f3f4fb">Linux</text>
+  <g font-size="13.5" fill="#b9c3dc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="814" y="325">/proc &#183; process_vm_readv/writev</text>
+    <text x="814" y="347">ptrace &#183; backtrace &#183; dladdr &#183; addr2line</text>
+  </g>
+
+  <!-- shared memory -->
+  <text x="790" y="414" font-size="12" font-weight="700" letter-spacing="1.5" fill="#727ba3">TELEMETRY BRIDGE</text>
+  <rect x="790" y="428" width="356" height="142" rx="14" fill="#141a30" stroke="#7a5a2a" stroke-width="1.5"/>
+  <rect x="790" y="428" width="6" height="142" rx="3" fill="#f0b35a"/>
+  <text x="814" y="460" font-size="18" font-weight="700" fill="#f3f4fb">Lock-free shared memory</text>
+  <text x="814" y="484" font-size="13.5" fill="#f0c98a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">include/native_debug_bridge.hpp</text>
+  <g font-size="13.5" fill="#b9c3dc">
+    <text x="814" y="510">Win32 <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">CreateFileMappingA</tspan> &#183; Linux <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">shm_open</tspan></text>
+    <text x="814" y="532">Atomic acquire/release snapshots</text>
+    <text x="814" y="554">Frame times, entities, draw calls, CVars</text>
+  </g>
+
+  <!-- server to backends / bridge -->
+  <path d="M730 202 L786 202" stroke="#5fd3d0" stroke-width="2.2" fill="none" marker-start="url(#ac)" marker-end="url(#ac)"/>
+  <path d="M730 322 L786 322" stroke="#5fd3d0" stroke-width="2.2" fill="none" marker-start="url(#ac)" marker-end="url(#ac)"/>
+  <path d="M730 500 L786 500" stroke="#f0b35a" stroke-width="2.2" fill="none" marker-end="url(#ao)"/>
+  <text x="758" y="490" text-anchor="middle" font-size="11.5" fill="#f0c98a">read</text>
+
+  <!-- target -->
+  <rect x="330" y="606" width="830" height="64" rx="14" fill="#141a30" stroke="#343c66" stroke-width="1.5"/>
+  <text x="354" y="634" font-size="18" font-weight="700" fill="#f3f4fb">Live native C++ game / binary</text>
+  <text x="354" y="656" font-size="13.5" fill="#aab2d4">Process memory: physics vars, CVars, AOB signatures &#183; optionally publishes telemetry via <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#f0c98a">ndbg::NativeDebugBridge</tspan></text>
+
+  <!-- backends to target: route down the right edge -->
+  <path d="M1146 202 L1176 202 L1176 638 L1164 638" stroke="#5fd3d0" stroke-width="2.2" fill="none" marker-start="url(#ac)" marker-end="url(#ac)"/>
+  <path d="M1146 322 L1176 322" stroke="#5fd3d0" stroke-width="2.2" fill="none" marker-start="url(#ac)"/>
+  <text x="1178" y="262" text-anchor="middle" font-size="0" fill="none"></text>
+
+  <!-- target publishes to bridge -->
+  <path d="M975 606 L975 574" stroke="#f0b35a" stroke-width="2.2" fill="none" marker-end="url(#ao)"/>
+  <text x="987" y="594" font-size="12.5" fill="#f0c98a">publish_frame()</text>
+
+  <!-- legend -->
+  <g font-size="12.5" fill="#8b93b8">
+    <line x1="40" y1="622" x2="70" y2="622" stroke="#a78bfa" stroke-width="2.2"/>
+    <text x="78" y="626">MCP over stdio</text>
+    <line x1="40" y1="644" x2="70" y2="644" stroke="#5fd3d0" stroke-width="2.2"/>
+    <text x="78" y="648">OS process memory APIs</text>
+    <line x1="40" y1="666" x2="70" y2="666" stroke="#f0b35a" stroke-width="2.2"/>
+    <text x="78" y="670">Lock-free telemetry</text>
+  </g>
+</svg>

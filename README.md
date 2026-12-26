@@ -8,6 +8,8 @@
 
 `native-debug-mcp` bridges AI coding agents (**Claude Code, Cursor, Windsurf, and any MCP-compatible AI agent**) directly to live running C/C++ processes and game engines over JSON-RPC 2.0 `stdio` — with **zero external runtime dependencies** (no Python, no Node.js, no Electron).
 
+![native-debug-mcp architecture: an MCP client talks JSON-RPC 2.0 over stdio to the C++20 server with 7 tools, which reaches the live native process through Win32 or Linux backends and reads lock-free shared-memory telemetry published through native_debug_bridge.hpp](docs/assets/architecture.svg)
+
 ---
 
 ## Architecture
