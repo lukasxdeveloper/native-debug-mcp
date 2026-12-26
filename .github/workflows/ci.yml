@@ -1,0 +1,94 @@
+name: CI & Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-test:
+    name: Build & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Run Unit & Live dummy_game E2E Tests
+        run: ctest --test-dir build -C Release --output-on-failure --verbose
+
+      - name: Package Linux Release Archive
+        if: runner.os == 'Linux' && startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          STAGE="dist/native-debug-mcp-${TAG}-linux-x64"
+          mkdir -p "${STAGE}/include"
+          cp build/native-debug-mcp "${STAGE}/"
+          cp build/dummy_game "${STAGE}/"
+          cp include/native_debug_bridge.hpp "${STAGE}/include/"
+          cp LICENSE README.md "${STAGE}/"
+          tar -czf "dist/native-debug-mcp-${TAG}-linux-x64.tar.gz" -C dist "native-debug-mcp-${TAG}-linux-x64"
+
+      - name: Package Windows Release Archive
+        if: runner.os == 'Windows' && startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $TAG = $env:GITHUB_REF_NAME
+          $STAGE = "dist/native-debug-mcp-$TAG-windows-x64"
+          New-Item -ItemType Directory -Force -Path "$STAGE/include" | Out-Null
+          Copy-Item "build/Release/native-debug-mcp.exe" "$STAGE/"
+          Copy-Item "build/Release/dummy_game.exe" "$STAGE/"
+          Copy-Item "include/native_debug_bridge.hpp" "$STAGE/include/"
+          Copy-Item "LICENSE", "README.md" "$STAGE/"
+          Compress-Archive -Path "$STAGE/*" -DestinationPath "dist/native-debug-mcp-$TAG-windows-x64.zip" -Force
+
+      - name: Upload Release Artifact
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ runner.os }}
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: build-and-test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Packaged Binaries
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ls -la artifacts/
+          gh release create "${TAG}" artifacts/* \
+            --title "native-debug-mcp ${TAG}" \
+            --notes "Prebuilt zero-dependency C++20 binaries for Windows (x64 MSVC) and Linux (x64 GCC), including `native-debug-mcp`, `dummy_game`, and the single-header `native_debug_bridge.hpp` SDK."
